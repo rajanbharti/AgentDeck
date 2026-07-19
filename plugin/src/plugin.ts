@@ -567,7 +567,7 @@ connMgr.on('display_state', (ev: { type: 'display_state'; displayOn: boolean }) 
 // from `connected` (initial registration) and from device hot-plug events
 // (so the row updates without waiting for the daemon's 120 s TTL eviction).
 // DeviceType 7 = Stream Deck+, 0 = Stream Deck, 1 = Stream Deck Mini,
-// 2 = Stream Deck XL, 6 = Stream Deck Pedal.
+// 2 = Stream Deck XL, 6 = Stream Deck Pedal, 9 = Stream Deck Neo.
 function sendClientRegister(reason: string): void {
   const familyFor = (type: number | undefined): string => {
     switch (type) {
@@ -576,6 +576,7 @@ function sendClientRegister(reason: string): void {
       case 2: return 'streamdeckxl';
       case 6: return 'streamdeckpedal';
       case 7: return 'streamdeckplus';
+      case 9: return 'streamdeckneo';
       default: return 'streamdeck-unknown';
     }
   };
@@ -774,7 +775,11 @@ streamDeck.connect().then(() => {
         ? 'agentdeck-sd'
         : type === 1
           ? 'agentdeck-sdmini'
-          : null;
+          : type === 9
+            // Stream Deck Neo: 4×2 keypad-only (no encoders). Reuses the SD+
+            // keypad half — same 8 session-slot grid, dial actions omitted.
+            ? 'agentdeck-sdneo'
+            : null;
     if (!profile) continue;
     dinfo('Plugin', `Stream Deck device found: ${device.id} type=${type}, switching to ${profile}`);
     void streamDeck.profiles.switchToProfile(device.id, profile).catch((e: Error) => {

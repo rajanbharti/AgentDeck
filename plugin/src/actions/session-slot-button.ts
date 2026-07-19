@@ -209,6 +209,10 @@ function familyForDeviceType(type: number | undefined): string {
     case 1: return 'streamdeckmini';
     case 2: return 'streamdeckxl';
     case 7: return 'streamdeckplus';
+    // Stream Deck Neo (type 9): 4×2 keypad, no encoders. Deliberately NOT
+    // 'streamdeckplus' so the manager keeps usage gauges on keys (no dial LCD)
+    // and skips encoder-only affordances like the ghost-text suggestion.
+    case 9: return 'streamdeckneo';
     default: return 'streamdeck';
   }
 }

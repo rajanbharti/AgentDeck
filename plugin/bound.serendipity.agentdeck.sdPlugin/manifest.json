@@ -160,6 +160,13 @@
       "AutoInstall": true,
       "DontAutoSwitchWhenInstalled": false,
       "Readonly": false
+    },
+    {
+      "Name": "agentdeck-sdneo",
+      "DeviceType": 9,
+      "AutoInstall": true,
+      "DontAutoSwitchWhenInstalled": false,
+      "Readonly": false
     }
   ],
   "Version": "1.0.0.0"
