@@ -1556,6 +1556,13 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
               });
               return; // response held open — resolved by device / timeout
             }
+            // Not held: record WHY so a missing device Allow/Deny is
+            // diagnosable. shouldHoldPreToolUse already computes a precise
+            // reason for every pass-through (no clients / not prompt-prone /
+            // mcp tool / allow rule / learned-suppressed / another gate held /
+            // mode auto-approves) — previously discarded, leaving the "no
+            // Yes/No tile appeared" failure invisible in the log.
+            debug('daemon', `PreToolUse not gated: ${toolName} (${gate.reason})`);
           }
           // Pass-through: empty body → Claude's normal permission flow runs
           // untouched (zero added latency, no daemon-side gate).
